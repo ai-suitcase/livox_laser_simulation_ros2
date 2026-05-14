@@ -28,6 +28,7 @@ find_package(geometry_msgs REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(livox_ros_driver2 REQUIRED)
 find_package(Boost REQUIRED COMPONENTS chrono)
+find_package(Protobuf REQUIRED)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
@@ -47,10 +48,8 @@ install(DIRECTORY include/
 
 
 add_library(ros2_livox SHARED src/livox_points_plugin.cpp src/livox_ode_multiray_shape.cpp)
-target_link_libraries(ros2_livox ${GAZEBO_LIBRARIES} RayPlugin GpuRayPlugin)
+target_link_libraries(ros2_livox ${GAZEBO_LIBRARIES} RayPlugin GpuRayPlugin protobuf::libprotobuf Boost::chrono)
 ament_target_dependencies(ros2_livox rclcpp std_msgs sensor_msgs geometry_msgs gazebo_dev gazebo_ros tf2_ros livox_ros_driver2 )
-target_link_libraries(ros2_livox libprotobuf.so.9)
-target_link_libraries(ros2_livox libboost_chrono.so.1.71.0)
 target_include_directories(ros2_livox PRIVATE include)
 
 #install(TARGETS ros2_livox DESTINATION lib/${PROJECT_NAME})
